@@ -1,0 +1,9 @@
+services:
+  build:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: container-build
+    working_dir: /app
+    user: "${USER_ID:-1000}:${GROUP_ID:-1000}"
+    volumes:
+      - ./:/app
+    command: mvn -B -Dmaven.repo.local=/app/.m2repo clean test-compile package -DskipTests
